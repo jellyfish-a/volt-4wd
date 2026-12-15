@@ -18,6 +18,8 @@ jobs:
       - name: Generate project
         run: xcodegen generate
       - name: Build unsigned app
+     permissions:
+  contents: write
         run: |
           xcodebuild -project Volt4WD.xcodeproj -scheme Volt4WD -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
       - name: Package IPA
@@ -33,3 +35,9 @@ jobs:
         with:
           name: Volt4WD-unsigned-ipa
           path: Volt4WD-unsigned.ipa
+                - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create ipa-v1.0.0 Volt4WD-unsigned.ipa --title "电光四驱 IPA v1.0.0" --notes "未签名 IPA，需自签后安装。" || gh release upload ipa-v1.0.0 Volt4WD-unsigned.ipa --clobber
