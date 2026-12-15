@@ -1,0 +1,35 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Restore game and app icon
+        run: |
+          base64 -D -i icon-512.png.b64 -o /tmp/icon-512.png
+          sips -z 1024 1024 /tmp/icon-512.png --out Volt4WD/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          curl -L --fail https://github.com/Xzhisan/volt-4wd/releases/download/v1.0.0/volt-4wd.html -o Volt4WD/index.html
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project Volt4WD.xcodeproj -scheme Volt4WD -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package IPA
+        run: |
+          APP=$(find build -path '*Release-iphoneos/Volt4WD.app' -type d | head -1)
+          test -n "$APP"
+          rm -rf Payload Volt4WD-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry Volt4WD-unsigned.ipa Payload
+          ls -lh Volt4WD-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Volt4WD-unsigned-ipa
+          path: Volt4WD-unsigned.ipa
