@@ -1,0 +1,34 @@
+name: Volt4WD
+options:
+  bundleIdPrefix: com.jelly
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Volt4WD:
+    type: application
+    platform: iOS
+    sources:
+      - Volt4WD
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jelly.volt4wd
+        PRODUCT_NAME: Volt4WD
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+    info:
+      path: Volt4WD/Info.plist
+      properties:
+        CFBundleDisplayName: 电光四驱
+        UILaunchStoryboardName: ""
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
