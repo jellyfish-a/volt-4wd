@@ -9,3 +9,5 @@
 4. 未签名 IPA 不能直接安装，需要用你自己的证书/自签工具签名后再装（例如 AltStore、SideStore、ESign 等，按你现有方式）。
 
 编译时从 Xzhisan/volt-4wd 的 v1.0.0 Release 下载离线游戏本体（合成配乐版），许可证见 `LICENSE-volt-4wd.txt`。
+
+<!-- build trigger 2026-12-15 -->
